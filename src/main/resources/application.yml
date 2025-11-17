@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: photo-system
+  datasource:
+    url: jdbc:h2:file:./data/h2db;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate.format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+server:
+  port: 8080
+
+app:
+  storage:
+    root: /data/photos
+    temp: /data/photos/tmp
+    preview-cache-days: 7
+  security:
+    referer-allowlist:
+      - ""
+      - "http://localhost"
+      - "https://localhost"
+    signed-url-secret: "change-me-secret"
+    signed-url-ttl-seconds: 900
+  image:
+    preview-width: 1024
+    compression-quality: 0.7
+  whitelist-mime:
+    - image/jpeg
+    - image/png
+    - image/gif
+    - image/webp
+    - image/heic
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
